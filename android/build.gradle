@@ -27,20 +27,20 @@ android {
         versionCode 1
         versionName "1.0"
     }
-   /* signingConfigs {
+    signingConfigs {
         release {
-            storeFile file("path/to/your/keystore.jks")
+            storeFile file("../pacdam-key.jks")
             storePassword "***REMOVED***"
-            keyAlias "yourKeyAlias"
+            keyAlias "pacdam-key"
             keyPassword "***REMOVED***"
         }
-    }*/
+    }
     buildTypes {
         release {
             minifyEnabled true
-            //shrinkResources true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            //signingConfig signingConfigs.release
+            signingConfig signingConfigs.release
         }
     }
     compileOptions {
