@@ -112,3 +112,8 @@ Thumbs.db
 /ios/xcode/native/
 /ios/IOSLauncher.app
 /ios/IOSLauncher.app.dSYM
+
+## Firma de Android (nunca subir)
+*.jks
+*.keystore
+keystore.properties

@@ -27,12 +27,20 @@ android {
         versionCode 1
         versionName "1.0"
     }
+    // Credenciales de firma fuera del repositorio: ../keystore.properties (ignorado por git)
+    def keystorePropsFile = rootProject.file("keystore.properties")
+    def keystoreProps = new Properties()
+    if (keystorePropsFile.exists()) {
+        keystorePropsFile.withInputStream { keystoreProps.load(it) }
+    }
     signingConfigs {
         release {
-            storeFile file("../pacdam-key.jks")
-            storePassword "***REMOVED***"
-            keyAlias "pacdam-key"
-            keyPassword "***REMOVED***"
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps["storeFile"])
+                storePassword keystoreProps["storePassword"]
+                keyAlias keystoreProps["keyAlias"]
+                keyPassword keystoreProps["keyPassword"]
+            }
         }
     }
     buildTypes {
