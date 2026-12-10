@@ -117,3 +117,15 @@ Thumbs.db
 *.jks
 *.keystore
 keystore.properties
+
+## Binarios de Android
+*.apk
+*.aab
+output-metadata.json
+
+## Configuración local y de Firebase (ver los ficheros .example)
+local.properties
+google-services.json
+
+## Caché del compilador de Kotlin
+.kotlin/
