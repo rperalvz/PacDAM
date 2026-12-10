@@ -27,15 +27,18 @@ android {
         versionCode 1
         versionName "1.0"
     }
-    // Credenciales de firma fuera del repositorio: ../keystore.properties (ignorado por git)
+    // Firma de release: se lee de keystore.properties en la raíz del proyecto (ignorado por git;
+    // ver keystore.properties.example). Si no existe, el release se genera sin firmar y el
+    // build de debug no se ve afectado.
     def keystorePropsFile = rootProject.file("keystore.properties")
+    def hasReleaseKeystore = keystorePropsFile.exists()
     def keystoreProps = new Properties()
-    if (keystorePropsFile.exists()) {
+    if (hasReleaseKeystore) {
         keystorePropsFile.withInputStream { keystoreProps.load(it) }
     }
     signingConfigs {
-        release {
-            if (keystorePropsFile.exists()) {
+        if (hasReleaseKeystore) {
+            release {
                 storeFile rootProject.file(keystoreProps["storeFile"])
                 storePassword keystoreProps["storePassword"]
                 keyAlias keystoreProps["keyAlias"]
@@ -48,7 +51,9 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
         }
     }
     compileOptions {
