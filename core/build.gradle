@@ -21,3 +21,14 @@ tasks.withType(JavaCompile).configureEach {
     sourceCompatibility = "17" // Asegura la compatibilidad de fuente para Java
     targetCompatibility = "17" // Asegura la compatibilidad de destino para Java
 }
+
+// Tests unitarios (JUnit 5): core/test/
+sourceSets.test.java.srcDirs = [ "test/" ]
+dependencies {
+    testImplementation "org.jetbrains.kotlin:kotlin-test-junit5:$kotlin_version"
+}
+test {
+    useJUnitPlatform()
+    systemProperty "assets.dir", rootProject.file("assets").absolutePath
+    inputs.dir(rootProject.file("assets")).withPropertyName("assets")
+}
