@@ -41,6 +41,7 @@ Requisitos: JDK 17 o 21 para ejecutar Gradle (`JAVA_HOME`) y el Android SDK, ind
 ```bash
 cp android/google-services.json.example android/google-services.json   # ver «Firebase»
 ./gradlew core:compileKotlin        # compila solo la lógica del juego
+./gradlew core:test                 # tests unitarios (JUnit 5)
 ./gradlew android:assembleDebug     # APK en android/build/outputs/apk/debug/
 ./gradlew android:installDebug      # lo instala en el dispositivo o emulador conectado
 ```
@@ -74,7 +75,7 @@ La hoja de sprites, el laberinto y la fuente se generan con `python3 tools/gener
 - El login no tiene contraseña ni autenticación: cualquiera puede escribir con cualquier email.
 - `fetchUserScores` está declarado en `DatabaseInterface`, pero `FirestoreController` no lo implementa, y la pantalla final no muestra la puntuación.
 - Tras perder una vida o completar el laberinto, la pausa se hace con `Thread.sleep(2000)` en el hilo de render, así que la app se congela 2 segundos.
-- La lógica del juego está acoplada al render: `Laberinto`, `PacMan` y `Ghost` usan `Gdx.graphics` y el `SpriteBatch` directamente, y hay varios singletons globales (`RzKernel`, `RzEngine`, `RzGraphicController`, `Laberinto`). Por eso no hay tests unitarios.
+- La lógica del juego está acoplada al render: `Laberinto`, `PacMan` y `Ghost` usan `Gdx.graphics` y el `SpriteBatch` directamente, y hay varios singletons globales (`RzKernel`, `RzEngine`, `RzGraphicController`, `Laberinto`). Por eso los tests (`core/test/`) solo cubren el control táctil y la coherencia de los recursos con el código, no la lógica de la partida.
 - `build.gradle` declara dependencias que el código no usa (Box2D, Bullet, Ashley, gdx-ai, FreeType, controllers, box2dlights). Hacen el APK más grande (unos 33 MB en debug).
 - AGP 8.1.4 está probado hasta `compileSdk` 34 y Gradle avisa al usar 35.
 
